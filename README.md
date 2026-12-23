@@ -7,3 +7,18 @@ The two columns in [the SuperSpeed reference table](work/rx-timing/ss_baselines.
 ## Research safety
 
 Treat the historical scripts as lab artifacts. Some perform active resets or programming. Review hardware, paths and prerequisites before any use. Vendor images, private device data, local logs and raw Ghidra projects are excluded. Tools that depend on them require local inputs, including the R4 payload at `work/compare/v7.bin`.
+
+## Automatic fallback capture
+
+From the repository root run `python3 -IB work/rx-timing/fallback_watch.py` on Linux with usbfs access. Stop with Ctrl-C. Only one watcher can hold the local lock. It polls sysfs while waiting. With exactly one matching 0b95:1790 revision 0200 at 480 Mbit/s, configuration 2 and both CDC NCM interfaces bound, it waits 800 ms and rechecks the attachment. An already connected high-speed device qualifies. It never opens the SuperSpeed device for control transfers.
+
+The watcher uses a single usbfs file descriptor with 4-byte vendor IN transfers. It checks attachment identity before each read, reverses pass two and saves one complete three-pass capture per observed attachment. It never requests a reset, claims an interface, changes configuration or sends a vendor OUT request. Raw data stays in the ignored `outputs/rx-termination/fallback-watch` directory. The watcher needs restarting after a reboot.
+
+Run `python3 -IB work/rx-timing/test_fallback_watch.py` for offline tests. The [comparison](results/hs-vs-ss.csv) contains three HS passes and both SS references. All 34 HS words repeated. The two bank 1 words 0300 and 0318 and PBUS 1920 matched both SS sessions. The ten differences were in bank 0. These observations cover the established link and cannot rule out transient startup differences.
+
+## Archive layout
+
+- `firmware-reconstruction/outputs/ax88179a-firmware` contains the firmware modules, assembly hooks, image tools, tests and hardware documentation. The original R4 listing and container bytes are private inputs.
+- `outputs/asix-108` and `outputs/rx-termination` contain the diagnostic campaigns and link experiments. Network targets and controller addresses are placeholders. Historical USB bus numbers are examples that require review.
+- `work` includes Ghidra scripts, emulator, reset and timing experiments, park and resume logic and STM32 recovery sources. External toolchains and vendor libraries are separate dependencies.
+- The CSV tables under `outputs` summarize offline experiments. Local recordings and device-specific backups are intentionally omitted.

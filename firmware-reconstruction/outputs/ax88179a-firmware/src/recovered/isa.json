@@ -1,0 +1,790 @@
+{
+ "ACALL %": [
+  17,
+  "jump19"
+ ],
+ "ADD A,#%": [
+  36,
+  "bytes"
+ ],
+ "ADD A,%": [
+  37,
+  "bytes"
+ ],
+ "ADD A,@R0": [
+  38,
+  "bytes"
+ ],
+ "ADD A,R0": [
+  40,
+  "bytes"
+ ],
+ "ADD A,R1": [
+  41,
+  "bytes"
+ ],
+ "ADD A,R3": [
+  43,
+  "bytes"
+ ],
+ "ADD A,R4": [
+  44,
+  "bytes"
+ ],
+ "ADD A,R5": [
+  45,
+  "bytes"
+ ],
+ "ADD A,R6": [
+  46,
+  "bytes"
+ ],
+ "ADD A,R7": [
+  47,
+  "bytes"
+ ],
+ "ADDC A,#%": [
+  52,
+  "bytes"
+ ],
+ "ADDC A,%": [
+  53,
+  "bytes"
+ ],
+ "ADDC A,R0": [
+  56,
+  "bytes"
+ ],
+ "ADDC A,R1": [
+  57,
+  "bytes"
+ ],
+ "ADDC A,R2": [
+  58,
+  "bytes"
+ ],
+ "ADDC A,R4": [
+  60,
+  "bytes"
+ ],
+ "ADDC A,R5": [
+  61,
+  "bytes"
+ ],
+ "ADDC A,R6": [
+  62,
+  "bytes"
+ ],
+ "ADDC A,R7": [
+  63,
+  "bytes"
+ ],
+ "AJMP %": [
+  1,
+  "jump19"
+ ],
+ "ANL %,#%": [
+  83,
+  "bytes"
+ ],
+ "ANL A,#%": [
+  84,
+  "bytes"
+ ],
+ "ANL A,@R0": [
+  86,
+  "bytes"
+ ],
+ "ANL A,R0": [
+  88,
+  "bytes"
+ ],
+ "ANL A,R1": [
+  89,
+  "bytes"
+ ],
+ "ANL A,R2": [
+  90,
+  "bytes"
+ ],
+ "ANL A,R3": [
+  91,
+  "bytes"
+ ],
+ "ANL A,R4": [
+  92,
+  "bytes"
+ ],
+ "ANL A,R5": [
+  93,
+  "bytes"
+ ],
+ "ANL A,R6": [
+  94,
+  "bytes"
+ ],
+ "ANL A,R7": [
+  95,
+  "bytes"
+ ],
+ "ANL CY,%": [
+  130,
+  "bytes"
+ ],
+ "CJNE @R0,#%,%": [
+  182,
+  "rel8"
+ ],
+ "CJNE A,#%,%": [
+  180,
+  "rel8"
+ ],
+ "CJNE A,%,%": [
+  181,
+  "rel8"
+ ],
+ "CJNE R0,#%,%": [
+  184,
+  "rel8"
+ ],
+ "CJNE R1,#%,%": [
+  185,
+  "rel8"
+ ],
+ "CJNE R2,#%,%": [
+  186,
+  "rel8"
+ ],
+ "CJNE R3,#%,%": [
+  187,
+  "rel8"
+ ],
+ "CJNE R4,#%,%": [
+  188,
+  "rel8"
+ ],
+ "CJNE R5,#%,%": [
+  189,
+  "rel8"
+ ],
+ "CJNE R6,#%,%": [
+  190,
+  "rel8"
+ ],
+ "CJNE R7,#%,%": [
+  191,
+  "rel8"
+ ],
+ "CLR %": [
+  194,
+  "bytes"
+ ],
+ "CLR A": [
+  228,
+  "bytes"
+ ],
+ "CLR CY": [
+  195,
+  "bytes"
+ ],
+ "CPL %": [
+  178,
+  "bytes"
+ ],
+ "CPL A": [
+  244,
+  "bytes"
+ ],
+ "DA A": [
+  212,
+  "bytes"
+ ],
+ "DEC %": [
+  21,
+  "bytes"
+ ],
+ "DEC A": [
+  20,
+  "bytes"
+ ],
+ "DEC R0": [
+  24,
+  "bytes"
+ ],
+ "DEC R1": [
+  25,
+  "bytes"
+ ],
+ "DEC R2": [
+  26,
+  "bytes"
+ ],
+ "DEC R5": [
+  29,
+  "bytes"
+ ],
+ "DEC R6": [
+  30,
+  "bytes"
+ ],
+ "DEC R7": [
+  31,
+  "bytes"
+ ],
+ "DIV AB": [
+  132,
+  "bytes"
+ ],
+ "DJNZ %,%": [
+  213,
+  "rel8"
+ ],
+ "DJNZ R0,%": [
+  216,
+  "rel8"
+ ],
+ "DJNZ R6,%": [
+  222,
+  "rel8"
+ ],
+ "DJNZ R7,%": [
+  223,
+  "rel8"
+ ],
+ "INC %": [
+  5,
+  "bytes"
+ ],
+ "INC @R0": [
+  6,
+  "bytes"
+ ],
+ "INC A": [
+  4,
+  "bytes"
+ ],
+ "INC DPTR": [
+  163,
+  "bytes"
+ ],
+ "INC R0": [
+  8,
+  "bytes"
+ ],
+ "INC R1": [
+  9,
+  "bytes"
+ ],
+ "INC R2": [
+  10,
+  "bytes"
+ ],
+ "INC R3": [
+  11,
+  "bytes"
+ ],
+ "INC R4": [
+  12,
+  "bytes"
+ ],
+ "INC R5": [
+  13,
+  "bytes"
+ ],
+ "INC R6": [
+  14,
+  "bytes"
+ ],
+ "INC R7": [
+  15,
+  "bytes"
+ ],
+ "JB %,%": [
+  32,
+  "rel8"
+ ],
+ "JBC %,%": [
+  16,
+  "rel8"
+ ],
+ "JC %": [
+  64,
+  "rel8"
+ ],
+ "JMP @A+DPTR": [
+  115,
+  "bytes"
+ ],
+ "JNB %,%": [
+  48,
+  "rel8"
+ ],
+ "JNC %": [
+  80,
+  "rel8"
+ ],
+ "JNZ %": [
+  112,
+  "rel8"
+ ],
+ "JZ %": [
+  96,
+  "rel8"
+ ],
+ "LCALL %": [
+  18,
+  "abs24"
+ ],
+ "LJMP %": [
+  2,
+  "abs24"
+ ],
+ "LJMP16 %": [
+  2,
+  "abs16"
+ ],
+ "MOV %,#%": [
+  117,
+  "bytes"
+ ],
+ "MOV %,%": [
+  133,
+  "swap"
+ ],
+ "MOV %,A": [
+  245,
+  "bytes"
+ ],
+ "MOV %,CY": [
+  146,
+  "bytes"
+ ],
+ "MOV %,R0": [
+  136,
+  "bytes"
+ ],
+ "MOV %,R1": [
+  137,
+  "bytes"
+ ],
+ "MOV %,R2": [
+  138,
+  "bytes"
+ ],
+ "MOV %,R3": [
+  139,
+  "bytes"
+ ],
+ "MOV %,R4": [
+  140,
+  "bytes"
+ ],
+ "MOV %,R5": [
+  141,
+  "bytes"
+ ],
+ "MOV %,R6": [
+  142,
+  "bytes"
+ ],
+ "MOV %,R7": [
+  143,
+  "bytes"
+ ],
+ "MOV @R0,A": [
+  246,
+  "bytes"
+ ],
+ "MOV @R1,%": [
+  167,
+  "bytes"
+ ],
+ "MOV @R1,A": [
+  247,
+  "bytes"
+ ],
+ "MOV A,#%": [
+  116,
+  "bytes"
+ ],
+ "MOV A,%": [
+  229,
+  "bytes"
+ ],
+ "MOV A,@R0": [
+  230,
+  "bytes"
+ ],
+ "MOV A,@R1": [
+  231,
+  "bytes"
+ ],
+ "MOV A,R0": [
+  232,
+  "bytes"
+ ],
+ "MOV A,R1": [
+  233,
+  "bytes"
+ ],
+ "MOV A,R2": [
+  234,
+  "bytes"
+ ],
+ "MOV A,R3": [
+  235,
+  "bytes"
+ ],
+ "MOV A,R4": [
+  236,
+  "bytes"
+ ],
+ "MOV A,R5": [
+  237,
+  "bytes"
+ ],
+ "MOV A,R6": [
+  238,
+  "bytes"
+ ],
+ "MOV A,R7": [
+  239,
+  "bytes"
+ ],
+ "MOV CY,%": [
+  162,
+  "bytes"
+ ],
+ "MOV DPTR,#%": [
+  144,
+  "abs24"
+ ],
+ "MOV R0,#%": [
+  120,
+  "bytes"
+ ],
+ "MOV R0,%": [
+  168,
+  "bytes"
+ ],
+ "MOV R0,A": [
+  248,
+  "bytes"
+ ],
+ "MOV R1,#%": [
+  121,
+  "bytes"
+ ],
+ "MOV R1,%": [
+  169,
+  "bytes"
+ ],
+ "MOV R1,A": [
+  249,
+  "bytes"
+ ],
+ "MOV R2,#%": [
+  122,
+  "bytes"
+ ],
+ "MOV R2,%": [
+  170,
+  "bytes"
+ ],
+ "MOV R2,A": [
+  250,
+  "bytes"
+ ],
+ "MOV R3,#%": [
+  123,
+  "bytes"
+ ],
+ "MOV R3,%": [
+  171,
+  "bytes"
+ ],
+ "MOV R3,A": [
+  251,
+  "bytes"
+ ],
+ "MOV R4,#%": [
+  124,
+  "bytes"
+ ],
+ "MOV R4,%": [
+  172,
+  "bytes"
+ ],
+ "MOV R4,A": [
+  252,
+  "bytes"
+ ],
+ "MOV R5,#%": [
+  125,
+  "bytes"
+ ],
+ "MOV R5,%": [
+  173,
+  "bytes"
+ ],
+ "MOV R5,A": [
+  253,
+  "bytes"
+ ],
+ "MOV R6,#%": [
+  126,
+  "bytes"
+ ],
+ "MOV R6,%": [
+  174,
+  "bytes"
+ ],
+ "MOV R6,A": [
+  254,
+  "bytes"
+ ],
+ "MOV R7,#%": [
+  127,
+  "bytes"
+ ],
+ "MOV R7,%": [
+  175,
+  "bytes"
+ ],
+ "MOV R7,A": [
+  255,
+  "bytes"
+ ],
+ "MOVC A,@A+DPTR": [
+  147,
+  "bytes"
+ ],
+ "MOVC A,@A+PC": [
+  131,
+  "bytes"
+ ],
+ "MOVX @DPTR,A": [
+  240,
+  "bytes"
+ ],
+ "MOVX @R0,A": [
+  242,
+  "bytes"
+ ],
+ "MOVX A,@DPTR": [
+  224,
+  "bytes"
+ ],
+ "MUL AB": [
+  164,
+  "bytes"
+ ],
+ "NOP": [
+  0,
+  "bytes"
+ ],
+ "ORL %,#%": [
+  67,
+  "bytes"
+ ],
+ "ORL %,A": [
+  66,
+  "bytes"
+ ],
+ "ORL A,#%": [
+  68,
+  "bytes"
+ ],
+ "ORL A,%": [
+  69,
+  "bytes"
+ ],
+ "ORL A,@R0": [
+  70,
+  "bytes"
+ ],
+ "ORL A,R0": [
+  72,
+  "bytes"
+ ],
+ "ORL A,R1": [
+  73,
+  "bytes"
+ ],
+ "ORL A,R2": [
+  74,
+  "bytes"
+ ],
+ "ORL A,R3": [
+  75,
+  "bytes"
+ ],
+ "ORL A,R4": [
+  76,
+  "bytes"
+ ],
+ "ORL A,R5": [
+  77,
+  "bytes"
+ ],
+ "ORL A,R6": [
+  78,
+  "bytes"
+ ],
+ "ORL A,R7": [
+  79,
+  "bytes"
+ ],
+ "ORL CY,%": [
+  114,
+  "bytes"
+ ],
+ "POP %": [
+  208,
+  "bytes"
+ ],
+ "PUSH %": [
+  192,
+  "bytes"
+ ],
+ "RET": [
+  34,
+  "bytes"
+ ],
+ "RETI": [
+  50,
+  "bytes"
+ ],
+ "RLC A": [
+  51,
+  "bytes"
+ ],
+ "RRC A": [
+  19,
+  "bytes"
+ ],
+ "SETB %": [
+  210,
+  "bytes"
+ ],
+ "SETB CY": [
+  211,
+  "bytes"
+ ],
+ "SJMP %": [
+  128,
+  "rel8"
+ ],
+ "SUBB A,#%": [
+  148,
+  "bytes"
+ ],
+ "SUBB A,%": [
+  149,
+  "bytes"
+ ],
+ "SUBB A,R0": [
+  152,
+  "bytes"
+ ],
+ "SUBB A,R1": [
+  153,
+  "bytes"
+ ],
+ "SUBB A,R2": [
+  154,
+  "bytes"
+ ],
+ "SUBB A,R3": [
+  155,
+  "bytes"
+ ],
+ "SUBB A,R4": [
+  156,
+  "bytes"
+ ],
+ "SUBB A,R5": [
+  157,
+  "bytes"
+ ],
+ "SUBB A,R6": [
+  158,
+  "bytes"
+ ],
+ "SUBB A,R7": [
+  159,
+  "bytes"
+ ],
+ "SWAP A": [
+  196,
+  "bytes"
+ ],
+ "XCH A,%": [
+  197,
+  "bytes"
+ ],
+ "XCH A,@R0": [
+  198,
+  "bytes"
+ ],
+ "XCH A,R0": [
+  200,
+  "bytes"
+ ],
+ "XCH A,R1": [
+  201,
+  "bytes"
+ ],
+ "XCH A,R2": [
+  202,
+  "bytes"
+ ],
+ "XCH A,R3": [
+  203,
+  "bytes"
+ ],
+ "XCH A,R4": [
+  204,
+  "bytes"
+ ],
+ "XCH A,R5": [
+  205,
+  "bytes"
+ ],
+ "XCH A,R6": [
+  206,
+  "bytes"
+ ],
+ "XCH A,R7": [
+  207,
+  "bytes"
+ ],
+ "XRL A,#%": [
+  100,
+  "bytes"
+ ],
+ "XRL A,%": [
+  101,
+  "bytes"
+ ],
+ "XRL A,R0": [
+  104,
+  "bytes"
+ ],
+ "XRL A,R4": [
+  108,
+  "bytes"
+ ],
+ "XRL A,R5": [
+  109,
+  "bytes"
+ ],
+ "XRL A,R6": [
+  110,
+  "bytes"
+ ],
+ "XRL A,R7": [
+  111,
+  "bytes"
+ ]
+}

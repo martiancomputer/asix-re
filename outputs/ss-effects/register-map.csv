@@ -1,0 +1,32 @@
+word,operation,site,condition
+3404,replace bits 8-10 and 13-14,8AF5 -> 8B27,(old & FFFF98FF) OR (0400 if effective flag else 6100)
+3404,OR 21 or 61,916E -> 91B2,21 on D4 branch
+3404,OR 01,48C9 -> 91B2,late event without restoration
+3404,OR 61 then rebuild,1095E -> 10961,late restoration
+3404,OR 04 then clear 04,1F7E -> 1F8D,local timed sequence
+3404,clear 01,46E6 -> 4D62,event path
+3404,read bit 4,8D96,sets class 2 if set else 3
+3414,OR 0400,9181 and 1096D,40-pin initialization or restoration
+3414,clear 0400,9153 -> 4D64,opposite package branch
+3414,OR low field,BC35,one of 1/2/4/8
+3418,write zero then 03B7,2D61 -> 2D88,initial event setup
+3418,write 03B7,1098B,restoration
+3418,read event mask,31F9,AND with 341C
+341C,write all ones,2D23,conditional event initialization
+341C,read and write back,2D68 -> 2D72,event setup
+341C,write masked events,3228,3418 AND 341C
+3444,write packed word or zero,8BA1 -> 2C9C,90E6 startup or 10961 restoration
+344C,OR 01,8EFA -> 8F04,conditional on 3404 bit 10 clear
+3460,read low six bits,1FA8,unmeasured on live SS
+3E10,read bits 10 and 16 and 2 and 3,3563/35CB/9024/904B,readiness
+3E10,read high bits 31 and 30,4791/8C7A,via 12B49
+3E10,read bit 30,19A8 -> 19AE,mask 40 in R4
+3E10,read bit 0,8F7D,conditional wait
+3E10,read bit 16,4816,after 3E30 clear
+3E14,read bit 0,3595,only when 3E50 bit 1 clear
+3E14,read bit 0,8CF2,event handler after 8CEA
+3E50,clear mask 87,4563,early preparation
+3E50,OR 02,10A07,109DB sees speed 4/5
+3E50,OR 03,8FD2,3458 or 4770 enters 8F20
+3E50,clear bit 0,10955,restoration
+3E50,clear bit 1,8CEA/8D89/8E82,event cleanup

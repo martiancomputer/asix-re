@@ -1,0 +1,4 @@
+image,steps,unique,peak_sp,stack_used,sp,pc,timer,park,resume,gate,clock_reads,marker
+stock,298680,6310,0x72,34,0x50,0x3f84,2986,0,0,1,0,e
+delay,355739,6381,0x72,34,0x50,0x3f84,3557,0,0,1,949,D
+park,354105,6561,0x75,37,0x50,0x3f84,3541,1,1,1,949,D

@@ -18,3 +18,4 @@ __pycache__/
 **/fallback-watch/
 local/
 scratch/
+outputs/rx-timing/flash-audit.csv
