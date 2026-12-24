@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1490" width="1800" height="1490" role="img" aria-labelledby="title desc">
+<title id="title">AX88179A logical system map</title>
+<desc id="desc">R4 control and data paths reconstructed from disassembly, CPU emulation, USB descriptors and the 40-pin datasheet. The ROM loader and physical code mapping remain unknown.</desc>
+<style>text{font-family:'DejaVu Sans',sans-serif;fill:#142f45}.mono{font-family:'DejaVu Sans Mono',monospace}.bold{font-weight:700}.white{fill:white}.muted{fill:#486279}.accent{fill:#007564}.blue{fill:#1d579c}.warn{fill:#9b5010}</style>
+<rect x="0" y="0" width="1800" height="1490" rx="0" fill="#f1f6f8" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<rect x="0" y="0" width="1800" height="142" rx="0" fill="#112f46" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="64" y="64" font-size="48" class="bold white" text-anchor="start">AX88179A</text>
+<text x="392" y="63" font-size="34" class="white" text-anchor="start">USB to Gigabit Ethernet</text>
+<text x="66" y="108" font-size="19" class="mono white" text-anchor="start">LOGICAL SYSTEM MAP   /   R4 1.0.7   /   40-PIN PACKAGE   /   SS9 RESEARCH</text>
+<text x="1738" y="56" font-size="22" class="mono bold white" text-anchor="end">ASIX–RE     /     01</text>
+<text x="1738" y="104" font-size="18" class="white" text-anchor="end">Addresses in hex  ·  pins in decimal</text>
+<text x="64" y="182" font-size="17" class="mono bold accent" text-anchor="start">01</text>
+<text x="111" y="182" font-size="18" class="bold muted" text-anchor="start">BOOT, EXECUTION AND CONFIGURATION</text>
+<path d="M255 416 L255 447" stroke="#bd7328" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M255 514 L255 546" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M685 416 L685 447" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M685 514 L685 546" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1115 416 L1115 447" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1115 514 L1115 546" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1545 416 L1545 447" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1545 514 L1545 546" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M450 314 L490 314" stroke="#bd7328" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M880 314 L920 314" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1310 314 L1350 314" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<rect x="60" y="208" width="390" height="208" rx="12" fill="#fffbf4" stroke="#d59650" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="80" y="239" font-size="15" class="bold mono warn" text-anchor="start">UNRESOLVED   /   HANDOFF</text>
+<text x="80" y="273" font-size="23" class="bold" text-anchor="start">Boot source</text>
+<text x="80" y="307" font-size="17" class="muted" text-anchor="start">Internal ROM or external SPI</text>
+<text x="80" y="334" font-size="17" class="muted" text-anchor="start">SPI pins 21, 23, 24</text>
+<text x="80" y="361" font-size="17" class="muted" text-anchor="start">Instruction SRAM base unknown</text>
+<text x="80" y="388" font-size="17" class="muted" text-anchor="start">USB image loader unverified</text>
+<rect x="490" y="208" width="390" height="208" rx="12" fill="#fff" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<text x="510" y="239" font-size="15" class="bold mono blue" text-anchor="start">EXECUTION   /   80390 MODEL</text>
+<text x="510" y="273" font-size="23" class="bold" text-anchor="start">8051-family CPU</text>
+<text x="510" y="307" font-size="17" class="mono" text-anchor="start">0x00000 → 0x00E39  reset</text>
+<text x="510" y="334" font-size="17" class="mono" text-anchor="start">0x9D = 02  flat-mode model</text>
+<text x="510" y="361" font-size="17" class="mono" text-anchor="start">0x3F84  main event loop</text>
+<text x="510" y="388" font-size="17" class="muted" text-anchor="start">SP 50  ·  24-bit DPTR</text>
+<rect x="920" y="208" width="390" height="208" rx="12" fill="#fff" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<text x="940" y="239" font-size="15" class="bold mono blue" text-anchor="start">LOGICAL MEMORY SPACES</text>
+<text x="940" y="273" font-size="23" class="bold" text-anchor="start">CODE and XRAM</text>
+<text x="940" y="307" font-size="17" class="muted" text-anchor="start">CODE 00000–1346A, R4 image</text>
+<text x="940" y="334" font-size="17" class="muted" text-anchor="start">MOVC reads  ·  MOVX data I/O</text>
+<text x="940" y="361" font-size="17" class="mono" text-anchor="start">0x0056  initialization table</text>
+<text x="940" y="388" font-size="17" class="mono" text-anchor="start">0x149D  interface string</text>
+<rect x="1350" y="208" width="390" height="208" rx="12" fill="#fff" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<text x="1370" y="239" font-size="15" class="bold mono blue" text-anchor="start">EFUSE   /   BOARD PROFILE</text>
+<text x="1370" y="273" font-size="23" class="bold" text-anchor="start">Factory configuration</text>
+<text x="1370" y="307" font-size="17" class="muted" text-anchor="start">32 blocks in saved capture</text>
+<text x="1370" y="334" font-size="17" class="mono" text-anchor="start">0x1670–1677  configuration</text>
+<text x="1370" y="361" font-size="17" class="mono" text-anchor="start">0x11B1, 11C5, 11C6</text>
+<text x="1370" y="388" font-size="17" class="muted" text-anchor="start">Fields feed PBUS 1880</text>
+<rect x="60" y="447" width="1680" height="67" rx="12" fill="#214e6d" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="85" y="488" font-size="19" class="bold white" text-anchor="start">CONTROL INTERFACES</text>
+<text x="370" y="488" font-size="17" class="mono white" text-anchor="start">SFR A2–AF   /   USB controller   •   F1–F5   /   PBUS   •   B6–B7   /   MAC   •   E4–E5   /   alternate selectors</text>
+<rect x="60" y="546" width="390" height="204" rx="12" fill="#fff" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<text x="80" y="577" font-size="15" class="bold mono blue" text-anchor="start">EP0   /   SETUP PACKETS</text>
+<text x="80" y="611" font-size="23" class="bold" text-anchor="start">Control endpoint</text>
+<text x="80" y="645" font-size="17" class="mono" text-anchor="start">0xDE6B  OUT dispatch</text>
+<text x="80" y="672" font-size="17" class="mono" text-anchor="start">0x2A  selector and version</text>
+<text x="80" y="699" font-size="17" class="mono" text-anchor="start">0x81  controller access</text>
+<text x="80" y="726" font-size="17" class="mono" text-anchor="start">0x10  PBUS   ·   9F  ROM entry</text>
+<rect x="490" y="546" width="390" height="204" rx="12" fill="#fff" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<text x="510" y="577" font-size="15" class="bold mono blue" text-anchor="start">VECTOR 03   /   109A1</text>
+<text x="510" y="611" font-size="23" class="bold" text-anchor="start">USB event controller</text>
+<text x="510" y="645" font-size="17" class="mono" text-anchor="start">0x1000  interrupt summary</text>
+<text x="510" y="672" font-size="17" class="mono" text-anchor="start">0x1850 / 1854  speed</text>
+<text x="510" y="699" font-size="17" class="mono" text-anchor="start">0x253C / 2540  peripheral</text>
+<text x="510" y="726" font-size="17" class="mono" text-anchor="start">0x3418 / 341C  USB 2</text>
+<rect x="920" y="546" width="390" height="204" rx="12" fill="#fff" stroke="#88c4b9" stroke-width="2" stroke-dasharray="none"/>
+<text x="940" y="577" font-size="15" class="bold mono accent" text-anchor="start">D2D2 → D44C → D50A</text>
+<text x="940" y="611" font-size="23" class="bold" text-anchor="start">Link notifications</text>
+<text x="940" y="645" font-size="17" class="mono" text-anchor="start">0x0742  8 or 16 bytes</text>
+<text x="940" y="672" font-size="17" class="mono" text-anchor="start">0x0898  word staging</text>
+<text x="940" y="699" font-size="17" class="muted" text-anchor="start">SFR A3 count  ·  A5 command 81</text>
+<text x="940" y="726" font-size="17" class="muted" text-anchor="start">Interrupt IN endpoint 81¹</text>
+<rect x="1350" y="546" width="390" height="204" rx="12" fill="#fff" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<text x="1370" y="577" font-size="15" class="bold mono blue" text-anchor="start">ETHERNET   /   DATA PATH</text>
+<text x="1370" y="611" font-size="23" class="bold" text-anchor="start">MAC and packet buffers</text>
+<text x="1370" y="645" font-size="17" class="mono" text-anchor="start">0x2531 / 203B  selector I/O</text>
+<text x="1370" y="672" font-size="17" class="muted" text-anchor="start">Selector 02  ·  speed class</text>
+<text x="1370" y="699" font-size="17" class="muted" text-anchor="start">Embedded packet SRAM</text>
+<text x="1370" y="726" font-size="17" class="muted" text-anchor="start">Buffer mapping unresolved</text>
+<path d="M255 750 L255 791" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M255 861 L255 902" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M685 750 L685 791" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M685 861 L685 902" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1115 750 L1115 791" stroke="#bd7328" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M1115 861 L1115 902" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1545 750 L1545 791" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1545 861 L1545 902" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<rect x="60" y="791" width="1680" height="70" rx="12" fill="#086b61" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="86" y="834" font-size="20" class="bold white" text-anchor="start">USB DATA PATH</text>
+<text x="362" y="834" font-size="19" class="white" text-anchor="start">EP0 control      ·      EP1 IN status      ·      EP2 IN / EP3 OUT bulk      ·      EP5 OUT in vendor mode</text>
+<rect x="60" y="902" width="390" height="204" rx="12" fill="#fff" stroke="#88c4b9" stroke-width="2" stroke-dasharray="none"/>
+<text x="80" y="933" font-size="15" class="bold mono accent" text-anchor="start">HIGH-SPEED   /   480 Mb/s</text>
+<text x="80" y="967" font-size="23" class="bold" text-anchor="start">USB 2 PHY</text>
+<text x="80" y="1001" font-size="17" class="muted" text-anchor="start">D+ and D−  ·  pins 2, 3</text>
+<text x="80" y="1028" font-size="17" class="mono" text-anchor="start">0x3404  class input, bit 4</text>
+<text x="80" y="1055" font-size="17" class="mono" text-anchor="start">0x8D32  cleanup handler</text>
+<text x="80" y="1082" font-size="17" class="mono" text-anchor="start">0x0772  HS class 2</text>
+<rect x="490" y="902" width="390" height="204" rx="12" fill="#fff" stroke="#88c4b9" stroke-width="2" stroke-dasharray="none"/>
+<text x="510" y="933" font-size="15" class="bold mono accent" text-anchor="start">SUPERSPEED   /   5 Gb/s</text>
+<text x="510" y="967" font-size="23" class="bold" text-anchor="start">USB 3 PHY</text>
+<text x="510" y="1001" font-size="17" class="muted" text-anchor="start">TX pins 5, 6  ·  RX pins 8, 9</text>
+<text x="510" y="1028" font-size="17" class="mono" text-anchor="start">0x241C  gate  ·  2414 counter</text>
+<text x="510" y="1055" font-size="17" class="mono" text-anchor="start">0x2534  observed link state</text>
+<text x="510" y="1082" font-size="17" class="mono" text-anchor="start">0x1800  speed code, bits 2–0</text>
+<rect x="920" y="902" width="390" height="204" rx="12" fill="#fff" stroke="#a7bfd3" stroke-width="2" stroke-dasharray="none"/>
+<text x="940" y="933" font-size="15" class="bold mono blue" text-anchor="start">BOARD   /   SHARED RESOURCES</text>
+<text x="940" y="967" font-size="23" class="bold" text-anchor="start">Power and clock</text>
+<text x="940" y="1001" font-size="17" class="muted" text-anchor="start">20 MHz crystal  ·  pins 27, 28</text>
+<text x="940" y="1028" font-size="17" class="muted" text-anchor="start">VBUS sense 11  ·  reset 25</text>
+<text x="940" y="1055" font-size="17" class="muted" text-anchor="start">SS supplies  ·  pins 4, 7</text>
+<text x="940" y="1082" font-size="17" class="muted" text-anchor="start">Buck converter  ·  pins 16–18</text>
+<rect x="1350" y="902" width="390" height="204" rx="12" fill="#fff" stroke="#88c4b9" stroke-width="2" stroke-dasharray="none"/>
+<text x="1370" y="933" font-size="15" class="bold mono accent" text-anchor="start">COPPER   /   10, 100, 1000 Mb/s</text>
+<text x="1370" y="967" font-size="23" class="bold" text-anchor="start">Gigabit Ethernet PHY</text>
+<text x="1370" y="1001" font-size="17" class="muted" text-anchor="start">Four differential pairs</text>
+<text x="1370" y="1028" font-size="17" class="muted" text-anchor="start">Pins 31, 32, 34–37, 39, 40</text>
+<text x="1370" y="1055" font-size="17" class="muted" text-anchor="start">LED outputs  ·  pins 19, 20</text>
+<text x="1370" y="1082" font-size="17" class="muted" text-anchor="start">External magnetics to RJ45</text>
+<path d="M255 1106 L255 1132" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M685 1106 L685 1132" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<path d="M1545 1106 L1545 1132" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<rect x="60" y="1132" width="820" height="49" rx="12" fill="#d8efeb" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="470" y="1163" font-size="17" class="bold accent" text-anchor="middle">USB HOST   /   USB 2 AND SUPERSPEED LANES</text>
+<rect x="1350" y="1132" width="390" height="49" rx="12" fill="#d8efeb" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1545" y="1163" font-size="17" class="bold accent" text-anchor="middle">ETHERNET   /   RJ45</text>
+<text x="1115" y="1162" font-size="17" class="muted" text-anchor="middle">Shared supplies and clock</text>
+<text x="64" y="1230" font-size="17" class="mono bold accent" text-anchor="start">02</text>
+<text x="111" y="1230" font-size="18" class="bold muted" text-anchor="start">OBSERVED FAILURE WINDOW   /   SS8 REASSERTION</text>
+<rect x="60" y="1253" width="1680" height="126" rx="12" fill="#ffffff" stroke="#cedde6" stroke-width="2" stroke-dasharray="none"/>
+<path d="M149 1310 L1638 1310" stroke="#356c89" stroke-width="3" stroke-dasharray="none"/>
+<text x="149" y="1290" font-size="19" class="mono bold blue" text-anchor="middle">0 ms</text>
+<rect x="142" y="1303" width="14" height="14" rx="7" fill="#1d579c" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="149" y="1351" font-size="17" class="muted" text-anchor="middle">Gate raised</text>
+<text x="540" y="1290" font-size="19" class="mono bold blue" text-anchor="middle">46 ms</text>
+<rect x="533" y="1303" width="14" height="14" rx="7" fill="#1d579c" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="540" y="1351" font-size="17" class="muted" text-anchor="middle">341C bit 2</text>
+<text x="885" y="1290" font-size="19" class="mono bold blue" text-anchor="middle">52 ms</text>
+<rect x="878" y="1303" width="14" height="14" rx="7" fill="#1d579c" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="885" y="1351" font-size="17" class="muted" text-anchor="middle">HS assigned</text>
+<text x="1264" y="1290" font-size="19" class="mono bold blue" text-anchor="middle">89 ms</text>
+<rect x="1257" y="1303" width="14" height="14" rx="7" fill="#1d579c" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1264" y="1351" font-size="17" class="muted" text-anchor="middle">State 01</text>
+<text x="1638" y="1290" font-size="19" class="mono bold blue" text-anchor="middle">92 ms</text>
+<rect x="1631" y="1303" width="14" height="14" rx="7" fill="#1d579c" stroke="none" stroke-width="2" stroke-dasharray="none"/>
+<text x="1638" y="1351" font-size="17" class="muted" text-anchor="middle">Speed event</text>
+<text x="60" y="1420" font-size="17" class="muted" text-anchor="start">¹ Endpoint inferred from packet format, driver and descriptors. Physical FIFO address unknown. Timing markers are schematic.</text>
+<text x="60" y="1454" font-size="17" class="muted" text-anchor="start">Solid blocks show recovered or documented functions. Dashed links are inferred. Connections show logical roles rather than physical placement.</text>
+</svg>

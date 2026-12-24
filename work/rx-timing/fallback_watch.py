@@ -1,13 +1,30 @@
 """Linux AX88179A HS capture. Only the fixed vendor IN requests below."""
-import csv, ctypes, fcntl, json, os, struct, tempfile, time
+import hashlib, re, csv, ctypes, fcntl, json, os, struct, tempfile, time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parents[1] / 'outputs/rx-termination/fallback-watch'
 USB = Path('/sys/bus/usb/devices')
-KEYS = ['1:0300', '1:0318', 'p:1920', 'p:18c8']
-KEYS += ['0:'+x for x in '1030 1034 1800 180c 1c84 2410 2414 2418 241c 2534 253c 260c 2610 3404 3414 3418 3444 3e00 3e08 3e10 3e14 3e30 3e50 3e98'.split()]
-KEYS += ['1:'+x for x in '0304 0910 0914 09dc 0b00 0b1c'.split()]
+EVENTS = ['0:'+x for x in '1000 1850 1854 253c 2540 3418 341c'.split()]
+REGULAR = ['1:0300', '1:0318', 'p:1920', 'p:18c8']
+REGULAR += ['0:'+x for x in '1030 1034 1800 180c 1c84 2410 2414 2418 241c 2534 260c 2610 3404 3414 3444 3e00 3e08 3e10 3e14 3e30 3e50 3e98'.split()]
+REGULAR += ['1:'+x for x in '0304 0910 0914 09dc 0b00 0b1c'.split()]
+
+KEYS = EVENTS + REGULAR
+PASSES = (KEYS, REGULAR[::-1], REGULAR)
+
+def references():
+    with (HERE/'ss_baselines.csv').open() as f:
+        previous = {k:(a,b) for k,a,b in list(csv.reader(f))[1:]}
+    data = (HERE/'ss_events.csv').read_bytes()
+    pairs = list(csv.reader(data.decode('ascii').splitlines()))[1:]
+    latest = dict(pairs)
+    if (len(pairs)!=39 or len(latest)!=39 or set(latest)!=set(KEYS)
+            or set(previous)!=set(KEYS)-{'0:1000','0:1850','0:1854','0:2540','0:341c'}
+            or not all(re.fullmatch('[0-9a-f]{8}',v) for v in latest.values())
+            or int(latest['0:1800'],16)&7 != 4 or int(latest['0:2534'],16)&63 != 13):
+        raise ValueError('invalid SuperSpeed reference')
+    return previous,latest,hashlib.sha256(data).hexdigest()
 
 def detect():
     found = []
@@ -45,11 +62,11 @@ def acquire(target):
     try:
         if os.pread(fd,18,0)[8:14]!=bytes.fromhex('950b90170002'):
             raise RuntimeError('descriptor mismatch')
-        for i in range(3):
+        for i,keys in enumerate(PASSES):
             if i:
                 time.sleep(.15)
             row = {}
-            for key in (reversed(KEYS) if i==1 else KEYS):
+            for key in keys:
                 guard(target)
                 t = time.monotonic_ns()
                 data = read(fd,key)
@@ -63,27 +80,39 @@ def acquire(target):
         os.close(fd)
     return passes,wire
 
-def save(rows,wire):
-    with (HERE/'ss_baselines.csv').open() as f:
-        refs = {k:(a,b) for k,a,b in list(csv.reader(f))[1:]}
-    if set(refs)!=set(KEYS):
-        raise ValueError('reference table mismatch')
+def save(rows,wire,ref):
+    previous,latest,digest = ref
+    if len(rows)!=3 or any(list(row)!=order for row,order in zip(rows,PASSES)):
+        raise ValueError('incomplete register capture')
+    expected = [(k,bytes.fromhex(v)[::-1].hex()) for row in rows for k,v in row.items()]
+    if [(k,v) for _,_,k,v in wire]!=expected:
+        raise ValueError('raw capture mismatch')
     dest = Path(tempfile.mkdtemp(prefix='hs-',dir=OUT))
-    (dest/'dump.json').write_text(json.dumps(dict(speed=480,reads=rows,wire=wire),indent=2))
+    (dest/'dump.json').write_text(json.dumps(dict(speed=480,config=2,reads=rows,wire=wire,
+        ss_reference_sha256=digest),indent=2))
     (dest/'wire.bin').write_bytes(b''.join(bytes.fromhex(x[-1]) for x in wire))
+    changed = []
     with (dest/'comparison.csv').open('x') as f:
         w = csv.writer(f,lineterminator='\n')
-        w.writerow('register hs1 hs2 hs3 ss1 ss2 xor_ss1_hs1 xor_ss2_hs1 stable'.split())
+        w.writerow('register hs1 hs2 hs3 ss1 ss2 xor_ss1_hs1 xor_ss2_hs1 stable ss5000 xor_ss5000_hs1 passes'.split())
         for key in KEYS:
-            v = [r[key] for r in rows]
-            delta = ['%08x'%(int(v[0],16)^int(x,16)) for x in refs[key]]
-            w.writerow([key,*v,*refs[key],*delta,int(len(set(v))==1)])
-    print('saved',dest.name,flush=True)
+            values = [r[key] for r in rows if key in r]
+            prior = previous.get(key,('',''))
+            def delta(v):
+                return '%08x'%(int(values[0],16)^int(v,16)) if v else ''
+            if latest[key]!=values[0]:
+                changed.append(key)
+            stable = int(len(set(values))==1) if len(values)>1 else ''
+            w.writerow([key,*(r.get(key,'') for r in rows),*prior,*map(delta,prior),
+                        stable,latest[key],delta(latest[key]),len(values)])
+    print('saved',dest.name,'changed vs SS',len(changed),*changed,flush=True)
+    return dest
 
 def watch():
+    ref = references()
     done = None
     failures = 0
-    print('armed',flush=True)
+    print('armed',len(KEYS),'registers, SS reference',ref[2],flush=True)
     while True:
         try:
             target = detect()
@@ -92,7 +121,7 @@ def watch():
                 guard(target)
                 with (OUT.parents[1]/'efuse-review/.trial.lock').open('a') as lock:
                     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-                    save(*acquire(target))
+                    save(*acquire(target),ref)
                 done = target
                 failures = 0
         except (OSError,RuntimeError) as exc:

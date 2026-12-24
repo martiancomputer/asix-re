@@ -26,4 +26,4 @@ with (out/'fallback.csv').open('w') as f:
  w=csv.writer(f);w.writerow(['capture',*keys,'stable_words'])
  for i,p in enumerate(sorted((d/'rx-termination/fallback-watch').glob('hs-*/comparison.csv'),key=lambda x:x.stat().st_mtime)):
     rows={r['register']:r for r in csv.DictReader(p.open())}
-    w.writerow([i+1,*[rows[k]['hs1'] for k in keys],sum(int(r['stable']) for r in rows.values())])
+    w.writerow([i+1,*[rows[k]['hs1'] for k in keys],sum(int(r['stable'] or 0) for r in rows.values())])
