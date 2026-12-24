@@ -1,0 +1,270 @@
+02d1c e4         CLR A
+02d1d ff         MOV R7,A
+02d1e 00         NOP
+02d23 e4         CLR A
+02d24 ff         MOV R7,A
+02d25 00         NOP
+02d34 e4         CLR A
+02d35 ff         MOV R7,A
+02d36 00         NOP
+02d72 e4         CLR A
+02d73 ff         MOV R7,A
+02d74 00         NOP
+02dac e4         CLR A
+02dad ff         MOV R7,A
+02dae 00         NOP
+09143 e4         CLR A
+09144 ff         MOV R7,A
+09145 00         NOP
+0c333 0147cf     AJMP 0x0047cf
+047cd 8016       SJMP 0x0047e5
+047cf e525       MOV A,0x25
+047d1 6004       JZ 0x0047d7
+047d3 e4         CLR A
+047d4 012c9c     AJMP 0x002c9c
+047d7 1148dc     ACALL 0x0048dc
+047da ec         MOV A,R4
+047db 6003       JZ 0x0047e0
+047dd 01487e     AJMP 0x00487e
+047e0 e4         CLR A
+047e1 22         RET
+047e2 00         NOP
+047e3 00         NOP
+047e4 00         NOP
+0487c 8016       SJMP 0x004894
+0487e e4         CLR A
+0487f fc         MOV R4,A
+04880 112e06     ACALL 0x002e06
+04883 7d00       MOV R5,#0x00
+04885 7c18       MOV R4,#0x18
+04887 e4         CLR A
+04888 ff         MOV R7,A
+04889 012c9c     AJMP 0x002c9c
+0488c 00         NOP
+0488d 00         NOP
+0488e 00         NOP
+0488f 00         NOP
+04890 00         NOP
+04891 00         NOP
+04892 00         NOP
+04893 00         NOP
+03f71 1148d4     ACALL 0x0048d4
+03f74 800e       SJMP 0x003f84
+03f76 00         NOP
+03f77 00         NOP
+03f78 00         NOP
+03f79 00         NOP
+03f7a 00         NOP
+03f7b 00         NOP
+03f7c 00         NOP
+03f7d 00         NOP
+03f7e 00         NOP
+03f7f 00         NOP
+03f80 00         NOP
+03f81 00         NOP
+03f82 00         NOP
+03f83 00         NOP
+03f84 11491a     ACALL 0x00491a
+03f87 00         NOP
+03f88 00         NOP
+03f8b 11498f     ACALL 0x00498f
+048d2 8016       SJMP 0x0048ea
+048d4 900014bf   MOV DPTR,#0x14bf
+048d8 7434       MOV A,#0x34
+048da f0         MOVX @DPTR,A
+048db 22         RET
+048dc 7d00       MOV R5,#0x00
+048de 7c18       MOV R4,#0x18
+048e0 0131aa     AJMP 0x0031aa
+048e3 00         NOP
+048e4 00         NOP
+048e5 00         NOP
+048e6 00         NOP
+048e7 00         NOP
+048e8 00         NOP
+048e9 00         NOP
+04918 8016       SJMP 0x004930
+0491a 90000015   MOV DPTR,#0x15
+0491e e0         MOVX A,@DPTR
+0491f 700c       JNZ 0x00492d
+04921 900014bf   MOV DPTR,#0x14bf
+04925 e0         MOVX A,@DPTR
+04926 6430       XRL A,#0x30
+04928 6003       JZ 0x00492d
+0492a 01493d     AJMP 0x00493d
+0492d 22         RET
+0492e 00         NOP
+0492f 00         NOP
+0493b 8016       SJMP 0x004953
+0493d 54f8       ANL A,#0xf8
+0493f 700d       JNZ 0x00494e
+04941 e0         MOVX A,@DPTR
+04942 14         DEC A
+04943 f0         MOVX @DPTR,A
+04944 900000ae   MOV DPTR,#0xae
+04948 e0         MOVX A,@DPTR
+04949 7003       JNZ 0x00494e
+0494b 014964     AJMP 0x004964
+0494e e4         CLR A
+0494f 22         RET
+04950 00         NOP
+04951 00         NOP
+04952 00         NOP
+04962 8016       SJMP 0x00497a
+04964 7d00       MOV R5,#0x00
+04966 7c10       MOV R4,#0x10
+04968 1131aa     ACALL 0x0031aa
+0496b ef         MOV A,R7
+0496c 5434       ANL A,#0x34
+0496e 7005       JNZ 0x004975
+04970 11721e     ACALL 0x00721e
+04973 e4         CLR A
+04974 22         RET
+04975 c2a8       CLR 0xa8
+04977 22         RET
+04978 00         NOP
+04979 00         NOP
+0498d 8016       SJMP 0x0049a5
+0498f 1131af     ACALL 0x0031af
+04992 9000089c   MOV DPTR,#0x89c
+04996 e0         MOVX A,@DPTR
+04997 5434       ANL A,#0x34
+04999 6003       JZ 0x00499e
+0499b 0149af     AJMP 0x0049af
+0499e 22         RET
+0499f 00         NOP
+049a0 00         NOP
+049a1 00         NOP
+049a2 00         NOP
+049a3 00         NOP
+049a4 00         NOP
+049ad 8016       SJMP 0x0049c5
+049af 90000015   MOV DPTR,#0x15
+049b3 e0         MOVX A,@DPTR
+049b4 6003       JZ 0x0049b9
+049b6 1148d4     ACALL 0x0048d4
+049b9 01721e     AJMP 0x00721e
+049bc 00         NOP
+049bd 00         NOP
+049be 00         NOP
+049bf 00         NOP
+049c0 00         NOP
+049c1 00         NOP
+049c2 00         NOP
+049c3 00         NOP
+049c4 00         NOP
+0721c 8016       SJMP 0x007234
+0721e 900000ae   MOV DPTR,#0xae
+07222 e0         MOVX A,@DPTR
+07223 700a       JNZ 0x00722f
+07225 900000d4   MOV DPTR,#0xd4
+07229 e0         MOVX A,@DPTR
+0722a 6003       JZ 0x00722f
+0722c 011eaa     AJMP 0x001eaa
+0722f 22         RET
+07230 00         NOP
+07231 00         NOP
+07232 00         NOP
+07233 00         NOP
+01ea8 8016       SJMP 0x001ec0
+01eaa 7d34       MOV R5,#0x34
+01eac 7c25       MOV R4,#0x25
+01eae 1131aa     ACALL 0x0031aa
+01eb1 ef         MOV A,R7
+01eb2 543f       ANL A,#0x3f
+01eb4 640d       XRL A,#0x0d
+01eb6 7003       JNZ 0x001ebb
+01eb8 011f14     AJMP 0x001f14
+01ebb 22         RET
+01ebc 00         NOP
+01ebd 00         NOP
+01ebe 00         NOP
+01ebf 00         NOP
+01f12 8016       SJMP 0x001f2a
+01f14 1148dc     ACALL 0x0048dc
+01f17 ef         MOV A,R7
+01f18 5406       ANL A,#0x06
+01f1a 6404       XRL A,#0x04
+01f1c 7008       JNZ 0x001f26
+01f1e ef         MOV A,R7
+01f1f 5407       ANL A,#0x07
+01f21 c0e0       PUSH 0xe0
+01f23 013a26     AJMP 0x003a26
+01f26 22         RET
+01f27 00         NOP
+01f28 00         NOP
+01f29 00         NOP
+03a24 8016       SJMP 0x003a3c
+03a26 1148dc     ACALL 0x0048dc
+03a29 d0e0       POP 0xe0
+03a2b 6f         XRL A,R7
+03a2c 5407       ANL A,#0x07
+03a2e 7003       JNZ 0x003a33
+03a30 01da5b     AJMP 0x00da5b
+03a33 22         RET
+03a34 00         NOP
+03a35 00         NOP
+03a36 00         NOP
+03a37 00         NOP
+03a38 00         NOP
+03a39 00         NOP
+03a3a 00         NOP
+03a3b 00         NOP
+0da59 8016       SJMP 0x00da71
+0da5b 90000772   MOV DPTR,#0x772
+0da5f e0         MOVX A,@DPTR
+0da60 6401       XRL A,#0x01
+0da62 7003       JNZ 0x00da67
+0da64 017241     AJMP 0x007241
+0da67 01dbc8     AJMP 0x00dbc8
+0da6a 00         NOP
+0da6b 00         NOP
+0da6c 00         NOP
+0da6d 00         NOP
+0da6e 00         NOP
+0da6f 00         NOP
+0da70 00         NOP
+0723f 8016       SJMP 0x007257
+07241 7f02       MOV R7,#0x02
+07243 112531     ACALL 0x002531
+07246 ef         MOV A,R7
+07247 5407       ANL A,#0x07
+07249 6404       XRL A,#0x04
+0724b 6003       JZ 0x007250
+0724d 01dbc8     AJMP 0x00dbc8
+07250 01733d     AJMP 0x00733d
+07253 00         NOP
+07254 00         NOP
+07255 00         NOP
+07256 00         NOP
+0733b 8016       SJMP 0x007353
+0733d 7d50       MOV R5,#0x50
+0733f 7c3e       MOV R4,#0x3e
+07341 1131aa     ACALL 0x0031aa
+07344 ef         MOV A,R7
+07345 5403       ANL A,#0x03
+07347 6403       XRL A,#0x03
+07349 6003       JZ 0x00734e
+0734b 01dbc8     AJMP 0x00dbc8
+0734e 22         RET
+0734f 00         NOP
+07350 00         NOP
+07351 00         NOP
+07352 00         NOP
+0dbc6 8016       SJMP 0x00dbde
+0dbc8 118f20     ACALL 0x008f20
+0dbcb 310938     ACALL 0x010938
+0dbce 2108ad     AJMP 0x0108ad
+0dbd1 00         NOP
+0dbd2 00         NOP
+0dbd3 00         NOP
+0dbd4 00         NOP
+0dbd5 00         NOP
+0dbd6 00         NOP
+0dbd7 00         NOP
+0dbd8 00         NOP
+0dbd9 00         NOP
+0dbda 00         NOP
+0dbdb 00         NOP
+0dbdc 00         NOP
+0dbdd 00         NOP

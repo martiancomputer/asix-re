@@ -22,3 +22,9 @@ Run `python3 -IB work/rx-timing/test_fallback_watch.py` for offline tests. The [
 - `outputs/asix-108` and `outputs/rx-termination` contain the diagnostic campaigns and link experiments. Network targets and controller addresses are placeholders. Historical USB bus numbers are examples that require review.
 - `work` includes Ghidra scripts, emulator, reset and timing experiments, park and resume logic and STM32 recovery sources. External toolchains and vendor libraries are separate dependencies.
 - The CSV tables under `outputs` summarize offline experiments. Local recordings and device-specific backups are intentionally omitted.
+
+## SS9 and ROM investigation
+
+The [SS9 assembly and reproduction instructions](firmware-reconstruction/outputs/ax88179a-firmware/src/ss-v9) cover startup event retention and bounded speed reconciliation. The [97-case matrix](outputs/ss-v9/matrix.csv) exercises injected indications in the emulator. SS9 has no hardware validation. The [build manifest](firmware-reconstruction/outputs/ax88179a-firmware/build/ss-v9/manifest.json) identifies the exact offline image.
+
+The [USB boot interface](outputs/rom-interface) and [boot control mapping](outputs/rom-interface/map) document recovered R4 behavior. The physical instruction SRAM address and a USB RAM boot protocol remain unverified. The lab scripts require the private R4 payload and applicable capture fixtures. Run them in a separate research copy because some regenerate tracked measurements.

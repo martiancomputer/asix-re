@@ -19,3 +19,13 @@ __pycache__/
 local/
 scratch/
 outputs/rx-timing/flash-audit.csv
+# Local device captures and reconstructed vendor inputs
+outputs/rx-termination/**/test.json
+outputs/rx-termination/**/capture.*
+!outputs/rx-termination/**/capture.py
+outputs/rx-termination/**/*.pid
+outputs/rom-interface/map/*.log
+**/src/recovered/r4.asm
+**/research/r4/instructions.csv
+**/research/r4/edges.csv
+**/research/r4/switches.csv

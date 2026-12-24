@@ -1,0 +1,9 @@
+additional_speed_irq,indication,i1000,speed1800,marker,full_match
+False,none,1020ff,000303,0,False
+False,between,1020ff,000303,0,False
+False,before,1020ff,000303,1,False
+False,after,1020ff,000303,0,False
+True,none,102020,000003,0,False
+True,between,102020,000003,0,False
+True,before,102020,000404,1,False
+True,after,102020,000404,1,False
